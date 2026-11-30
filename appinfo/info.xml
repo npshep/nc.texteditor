@@ -7,7 +7,7 @@
 	<description>A straightforward text editor based on Ace. No markup; no intelligence; what you see is UTF-8 text; and what you get is UTF-8 text.</description>
 	<version>1.0.0nps</version>
 	<licence>agpl</licence>
-	<author>Nick Sheppard fork from Nextcloud core app</author>
+	<author>Nick Sheppard, forked from deprecated core Nextcloud app</author>
 	<namespace>FilesTextEditor</namespace>
 	<category>office</category>
 	<website>https://github.com/npshep/nc.texteditor</website>
