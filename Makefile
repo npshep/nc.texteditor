@@ -7,14 +7,14 @@ sass:
 
 .PHONY: watch
 watch: node_modules
-	node_modules/.bin/webpack --watch
+	npm run watch
 
 clean:
 	rm -rf $(build_dir) node_modules
 
 node_modules: package.json
-	npm install
+	npm install --legacy-peer-deps
 
 build/editor.js: $(sources) node_modules
-	NODE_ENV=production node_modules/.bin/webpack
+	npm run build
 

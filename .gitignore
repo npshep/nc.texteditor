@@ -1,11 +1,12 @@
 # Mac OS
 .DS_Store
+
 # Tests - auto-generated files
-/tests/coverage*
-/tests/clover.xml
+tests/clover.xml
+tests/coverage*
+
+# Build files
+build
+js
 node_modules
-js/*
-
-/vendor/
-
-.php-cs-fixer.cache
+package-lock.json
