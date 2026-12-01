@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		// the list of mimes your component is able to display
 		mimes: [
 			"text/plain",
+			"text/x-tex",
 			"application/cmd",
 			"application/javascript",
 			"application/json",
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			"application/x-msdos-program",
 			"application/x-php",
 			"application/x-perl",
+			"application/x-latex",
 			"application/x-text",
 			"application/yaml",
 		],
