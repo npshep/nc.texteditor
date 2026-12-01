@@ -36,7 +36,7 @@ use OCP\Security\CSP\AddContentSecurityPolicyEvent;
 
 class Application extends App implements IBootstrap {
 	public function __construct(array $urlParams = []) {
-		parent::__construct('files_texteditor', $urlParams);
+		parent::__construct('nc_texteditor', $urlParams);
 	}
 
 	public function register(IRegistrationContext $context): void {

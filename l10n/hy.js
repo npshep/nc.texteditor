@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "Saved" : "Պահված",
     "There was a problem saving your changes. Click to resume editing." : "Խնդիր եղավ փոփոխությունները պահելիս։ Կտտացրու խմբագրումը շարունակելու համար։",

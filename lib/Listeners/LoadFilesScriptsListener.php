@@ -29,6 +29,6 @@ use OCP\Util;
 
 class LoadFilesScriptsListener implements IEventListener {
 	public function handle(Event $event): void {
-		Util::addScript('files_texteditor', 'files_texteditor-main');
+		Util::addScript('nc_texteditor', 'nc_texteditor-main');
 	}
 }

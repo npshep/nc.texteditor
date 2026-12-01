@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "Edit" : "Deasaich",
     "Preview" : "Ro-sheall"

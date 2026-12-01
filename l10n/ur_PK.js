@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "An error occurred!" : "ایک خرابی واقع ہوئی!",
     "Edit" : "تدوین کریں"

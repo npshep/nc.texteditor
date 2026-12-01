@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "Saving …" : "저장중 …",
     "Saved!" : "저장했습니다!",

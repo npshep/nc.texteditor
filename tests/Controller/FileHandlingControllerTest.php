@@ -54,7 +54,7 @@ class FileHandlingControllerTest extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
-		$this->appName = 'files_texteditor';
+		$this->appName = 'nc_texteditor';
 		$this->requestMock = $this->createMock(IRequest::class);
 		$this->l10nMock = $this->createMock(IL10N::class);
 		$this->loggerMock = $this->createMock(ILogger::class);

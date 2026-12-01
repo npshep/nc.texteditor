@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "Saved" : "បាន​រក្សាទុក",
     "An error occurred!" : "មានបញ្ហា​មួយ​កើតឡើង!",

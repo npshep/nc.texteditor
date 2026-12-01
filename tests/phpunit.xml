@@ -12,10 +12,10 @@
 	<!-- filters for code coverage -->
 	<filter>
 		<whitelist>
-			<directory suffix=".php">../../files_texteditor</directory>
+			<directory suffix=".php">../../nc_texteditor</directory>
 			<exclude>
-				<directory suffix=".php">../../files_texteditor/l10n</directory>
-				<directory suffix=".php">../../files_texteditor/tests</directory>
+				<directory suffix=".php">../../nc_texteditor/l10n</directory>
+				<directory suffix=".php">../../nc_texteditor/tests</directory>
 			</exclude>
 		</whitelist>
 	</filter>

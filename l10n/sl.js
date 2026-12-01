@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "Saving …" : "Poteka shranjevanje ...",
     "Saved!" : "Podatki so shranjeni!",

@@ -10,4 +10,4 @@ if (!class_exists('\PHPUnit\Framework\TestCase')) {
 	require_once('PHPUnit/Autoload.php');
 }
 
-\OC_App::loadApp('files_texteditor');
+\OC_App::loadApp('nc_texteditor');

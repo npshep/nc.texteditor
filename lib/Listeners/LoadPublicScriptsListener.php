@@ -29,7 +29,7 @@ use OCP\Util;
 
 class LoadPublicScriptsListener implements IEventListener {
 	public function handle(Event $event): void {
-		Util::addScript('files_texteditor', '../build/public-share');
-		Util::addStyle('files_texteditor', 'public-share');
+		Util::addScript('nc_texteditor', '../build/public-share');
+		Util::addStyle('nc_texteditor', 'public-share');
 	}
 }

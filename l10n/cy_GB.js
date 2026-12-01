@@ -1,5 +1,5 @@
 OC.L10N.register(
-    "files_texteditor",
+    "nc_texteditor",
     {
     "Saved" : "Wedi'u cadw",
     "An error occurred!" : "Digwyddodd gwall!",
