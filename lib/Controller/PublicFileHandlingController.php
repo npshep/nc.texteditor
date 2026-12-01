@@ -118,7 +118,7 @@ class PublicFileHandlingController extends Controller {
 			$encoding = mb_detect_encoding($fileContents . 'a', 'UTF-8, WINDOWS-1252, ISO-8859-15, ISO-8859-1, ASCII', true);
 			if ($encoding === '') {
 				// set default encoding if it couldn't be detected
-				$encoding = 'ISO-8859-15';
+				$encoding = 'UTF-8';
 			}
 			$fileContents = iconv($encoding, 'UTF-8', $fileContents);
 
