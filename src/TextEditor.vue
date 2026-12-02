@@ -8,11 +8,8 @@
 		width="100%"
 		height="100%"
 		:options="{
-			enableBasicAutocompletion: true,
-			enableLiveAutocompletion: true,
 			fontSize: 14,
 			highlightActiveLine: true,
-			enableSnippets: true,
 			showLineNumbers: true,
 			tabSize: 2,
 			showPrintMargin: false,
