@@ -43,9 +43,9 @@ export default {
 	props: {},
 
 	data () {
-        /* start with empty file */
+		// start with empty file
 		return {
-			content: "",
+			content: '',
 		}
 	},
 
@@ -60,10 +60,15 @@ export default {
 			if (!this.src) {
 				return ''
 			}
-			const file = await axios.get(this.src)
-			this.content = file.data;
-			this.doneLoading();
-			return file.data
+			const response = await axios.get(this.src);
+			if (response.status == 200) {
+				this.content = response.data;
+				this.doneLoading();
+				return response.data;
+			} else {
+				this.doneLoadingError(response.statusText);
+				return '';
+			}
 		},
 	},
 
@@ -71,13 +76,20 @@ export default {
 
 	},
 	methods: {
-		/**
-		 * This is used to make the viewer know this file is complete or ready
-		 * ! you NEED to use it to make the viewer aware of the current loading state
-		 */
+		// file loaded successfully
 		doneLoading() {
-			// send the current state
 			this.$emit('update:loaded', true)
+		},
+
+		// error loading file
+		doneLoadingError(error) {
+			this.$emit('state-change', {
+				status: 'load-error',
+				loaded: false,
+				empty: true,
+				readOnly: true,
+				error: error,
+			});
 		},
 
 		dataSubmit () {
