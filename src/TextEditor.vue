@@ -43,8 +43,9 @@ export default {
 	props: {},
 
 	data () {
+        /* start with empty file */
 		return {
-			content: "default content",
+			content: "",
 		}
 	},
 
