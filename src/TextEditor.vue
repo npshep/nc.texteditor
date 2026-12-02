@@ -98,9 +98,11 @@ export default {
 		},
 
 		dataSubmit () {
-			console.error("save")
+			return axios.put(this.src, this.editor.getValue());
 		},
-		editorInit: function () {
+		editorInit: function (editor) {
+			// save a reference to the editor for later
+			this.editor = editor;
 			// require('brace/ext/language_tools') //language extension prerequsite...
 			// require('brace/mode/html')
 			// require('brace/mode/javascript')    //language
