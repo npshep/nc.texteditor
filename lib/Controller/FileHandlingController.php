@@ -34,6 +34,7 @@ use OCP\IL10N;
 use OCP\ILogger;
 use OCP\IRequest;
 use OCP\Lock\LockedException;
+use OCA\FilesTextEditor\AppInfo\Application;
 
 class FileHandlingController extends Controller {
 	/** @var IL10N */
@@ -157,7 +158,7 @@ class FileHandlingController extends Controller {
 				if ($mtime !== $filemtime) {
 					// Then the file has changed since opening
 					$this->logger->error('File: ' . $path . ' modified since opening.',
-						['app' => $this->appName]);
+						['app' => Application::APP_ID]);
 					return new DataResponse(
 						['message' => $this->l->t('Cannot save file as it has been modified since opening.')],
 						Http::STATUS_BAD_REQUEST);
@@ -184,16 +185,16 @@ class FileHandlingController extends Controller {
 					} else {
 						// Not writeable!
 						$this->logger->error('User does not have permission to write to file: ' . $path,
-							['app' => $this->appName]);
+							['app' => Application::APP_ID]);
 						return new DataResponse([ 'message' => $this->l->t('Insufficient permissions.')],
 							Http::STATUS_BAD_REQUEST);
 					}
 				}
 			} elseif ($path === '') {
-				$this->logger->error('No file path supplied', ['app' => $this->appName]);
+				$this->logger->error('No file path supplied', ['app' => Application::APP_ID]);
 				return new DataResponse(['message' => $this->l->t('File path not supplied.')], Http::STATUS_BAD_REQUEST);
 			} else {
-				$this->logger->error('No file mtime supplied', ['app' => $this->appName]);
+				$this->logger->error('No file mtime supplied', ['app' => Application::APP_ID]);
 				return new DataResponse(['message' => $this->l->t('File mtime not supplied.')], Http::STATUS_BAD_REQUEST);
 			}
 		} catch (HintException $e) {

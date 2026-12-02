@@ -26,10 +26,11 @@ namespace OCA\FilesTextEditor\Listeners;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\Util;
+use OCA\FilesTextEditor\AppInfo\Application;
 
 class LoadPublicScriptsListener implements IEventListener {
 	public function handle(Event $event): void {
-		Util::addScript('nc_texteditor', '../build/public-share');
-		Util::addStyle('nc_texteditor', 'public-share');
+		Util::addScript(Application::APP_ID, '../build/public-share');
+		Util::addStyle(Application::APP_ID, 'public-share');
 	}
 }

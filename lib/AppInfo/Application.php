@@ -35,8 +35,10 @@ use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\Security\CSP\AddContentSecurityPolicyEvent;
 
 class Application extends App implements IBootstrap {
-	public function __construct(array $urlParams = []) {
-		parent::__construct('nc_texteditor', $urlParams);
+	public const string APP_ID = 'nc_texteditor';
+
+    public function __construct(array $urlParams = []) {
+		parent::__construct(Application::APP_ID, $urlParams);
 	}
 
 	public function register(IRegistrationContext $context): void {

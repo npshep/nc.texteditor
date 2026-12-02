@@ -26,9 +26,10 @@ namespace OCA\FilesTextEditor\Listeners;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\Util;
+use OCA\FilesTextEditor\AppInfo\Application;
 
 class LoadFilesScriptsListener implements IEventListener {
 	public function handle(Event $event): void {
-		Util::addScript('nc_texteditor', 'nc_texteditor-main');
+		Util::addScript(Application::APP_ID, Application::APP_ID . '-main');
 	}
 }
