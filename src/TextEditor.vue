@@ -78,6 +78,14 @@ export default {
 	methods: {
 		// file loaded successfully
 		doneLoading() {
+			const hasContent = 'content' in this && this.content !== null && this.content.length > 0;
+			this.$emit('state-change', {
+				status: hasContent ? 'loaded' : 'loaded-empty',
+				loaded: true,
+				empty: !hasContent,
+				readOnly: true,
+				error: null,
+			});
 			this.$emit('update:loaded', true)
 		},
 
