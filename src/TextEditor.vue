@@ -3,26 +3,8 @@
 		v-if="sourceContent"
 		v-model="content"
 		@init="editorInit"
-		lang="javascript"
-		theme="monokai"
 		width="100%"
 		height="100%"
-		:options="{
-			fontSize: 14,
-			highlightActiveLine: true,
-			showLineNumbers: true,
-			tabSize: 2,
-			showPrintMargin: false,
-			showGutter: true,
-		}"
-		:commands="[
-			{
-				name: 'save',
-				bindKey: { win: 'Ctrl-s', mac: 'Command-s' },
-				exec: dataSubmit,
-				readOnly: true,
-			},
-		]"
 	/>
 </template>
 
@@ -96,20 +78,34 @@ export default {
 			});
 		},
 
-		dataSubmit () {
+		doSave () {
 			return axios.put(this.src, this.editor.getValue());
 		},
-		editorInit: function () {
+
+		editorInit: function (editor) {
 			// save a reference to the editor for later
 			this.editor = editor;
-			// require('brace/ext/language_tools') //language extension prerequsite...
-			// require('brace/mode/html')
-			// require('brace/mode/javascript')    //language
-			// require('brace/mode/less')
-			// require('brace/theme/monokai')
-			// require('brace/snippets/javascript') //snippet
-		}
-	},
+
+			// configure theme and editor behaviour
+			editor.setTheme("ace/theme/monokai");
+			editor.setOptions({
+				fontSize: 14,
+				highlightActiveLine: true,
+				showGutter: true,
+				showLineNumbers: true,
+				showPrintMargin: false,
+				tabSize: 2
+			});
+
+			// add "save" command
+			editor.commands.addCommand({
+				name: 'Save',
+				bindKey: {win: 'Ctrl-s',  mac: 'Command-s'},
+				exec: this.doSave,
+				readOnly: false
+			});
+		},
+	}
 }
 </script>
 

@@ -25,8 +25,8 @@
 
 ## Known bugs
 
-- dataSubmit() should handle failed PUT request
-- dateSubmit() should give feedback on progress of file saving
+- doSave() should handle a failed PUT request
+- doSave() should give feedback on progress of file saving
 - empty files can't be loaded
 - check that read-only files are not editable and a visual signal is given by the editor
 - behaviour of shared files has not been tested
