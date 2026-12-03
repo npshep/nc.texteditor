@@ -6,7 +6,7 @@ A fork of the original text editor app for Nextcloud, based on [Ace](http://ace.
 Simply copy the `nc_texteditor` folder into the `apps` directory and enable the app within the Nextcloud settings.
 
 ## Usage
-To use the editer, click on a [supported file](https://github.com/npshep/nc.texteditor/blob/master/js/supported_mimetypes.json) within the Files app and the file will be loaded into the editor. Saving is automatic, but can also be triggered manually with `Ctrl+S` or `Cmd+S`.
+To use the editer, click on a [supported file](https://github.com/npshep/nc.texteditor/blob/master/js/supported_mimetypes.json). Save with `Ctrl+S` (Windows) or `Cmd+S` (Mac).
 
 ## Contributors
 Maintainer: [Nick Sheppard](https://github.com/npshep)
