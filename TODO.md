@@ -3,10 +3,10 @@
 ## Build
 
 - update vulnerable dependencies as per nps audit
-- update vuejs-ace-editor to vue2-ace-editor or vue3-ace-editor
 - sass deprecation warnings
 - npm EBADENGINE warnings
 - webpack file size warning
+- update viewer to @nextcloud/viewer for Nextcloud 36
 
 ## Editor features
 

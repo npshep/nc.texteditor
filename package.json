@@ -1,8 +1,29 @@
 {
   "name": "nc_texteditor",
   "version": "1.0.0nps",
-  "license": "agpl",
   "private": true,
+  "description": "Simple file viewer with slideshow for media",
+  "keywords": [
+    "nextcloud",
+    "files",
+    "viewer",
+    "text",
+    "modal",
+    "editor"
+  ],
+  "homepage": "https://github.com/npshep/nc.texteditor",
+  "bugs": {
+    "url": "https://github.com/npshep/nc.texteditor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/npshep/nc.texteditor.git"
+  },
+  "license": "agpl",
+  "author": "Nick Sheppard <npsheppard@alittleresearch.com.au>",
+  "contributors": [
+    "Robin Appleman <robin@icewind.nl>"
+  ],
   "scripts": {
     "build": "webpack --mode production --progress",
     "dev": "webpack --mode development --progress",
@@ -14,9 +35,14 @@
     "stylelint:fix": "stylelint css/*.css css/*.scss src/**/*.scss src/**/*.vue --fix",
     "sass": "sass --load-path css css/"
   },
-  "engines": {
-    "node": "^20 || ^22 || ^24",
-    "npm": "^9 || ^10 || ^11"
+  "browserslist": [
+    "extends @nextcloud/browserslist-config"
+  ],
+  "dependencies": {
+    "@nextcloud/vue": "^8.41.0",
+    "vue": "^2.7.16",
+    "vue2-ace-editor": "^0.0.15",
+    "vue-loader": "^15.0.0"
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",
@@ -53,19 +79,14 @@
     "webpack-cli": ">=7.3.1",
     "webpack-merge": ">=6.0.1"
   },
-  "browserslist": [
-    "extends @nextcloud/browserslist-config"
-  ],
-  "dependencies": {
-    "@nextcloud/vue": "^8.35.0",
-    "vue": "^2.7.16",
-    "vue-loader": "^15.0.0",
-    "vuejs-ace-editor": "^1.0.1"
-  },
   "allowScripts": {
     "@nextcloud/webpack-vue-config@7.1.0": true,
     "core-js@3.51.0": true,
     "vue-demi@0.14.10": true,
     "@parcel/watcher@2.6.0": true
+  },
+  "engines": {
+    "node": "^24.0.0",
+    "npm": "^11.3.0"
   }
 }

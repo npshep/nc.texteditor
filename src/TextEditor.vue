@@ -1,5 +1,5 @@
 <template>
-	<AceEditor
+	<editor
 		v-if="sourceContent"
 		v-model="content"
 		@init="editorInit"
@@ -28,13 +28,12 @@
 
 <script>
 import axios from '@nextcloud/axios'
-import AceEditor from 'vuejs-ace-editor';
 
 export default {
 	name: 'TextEditor',
 
 	components: {
-		AceEditor
+		editor: require('vue2-ace-editor')
 	},
 
 	props: {},
@@ -100,7 +99,7 @@ export default {
 		dataSubmit () {
 			return axios.put(this.src, this.editor.getValue());
 		},
-		editorInit: function (editor) {
+		editorInit: function () {
 			// save a reference to the editor for later
 			this.editor = editor;
 			// require('brace/ext/language_tools') //language extension prerequsite...
