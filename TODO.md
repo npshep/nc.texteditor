@@ -4,8 +4,9 @@
 
 - update vulnerable dependencies as per nps audit
 - sass deprecation warnings
-- npm EBADENGINE warnings
+- npm deprecation warnings (mostly caused by vue@8.42.0)
 - webpack file size warning
+- do we need webpack at all?
 - update viewer to @nextcloud/viewer for Nextcloud 36
 
 ## Editor features
