@@ -31,7 +31,7 @@ use OCP\IL10N;
 use OCP\ILogger;
 use OCP\IRequest;
 use OCP\Lock\LockedException;
-use Test\TestCase;
+use PHPUnit\Framework\TestCase;
 
 class FileHandlingControllerTest extends TestCase {
 	/** @var FileHandlingController */

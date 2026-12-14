@@ -22,7 +22,7 @@
 
 namespace OCA\FilesTextEditor\Tests;
 
-use Test\TestCase;
+use PHPUnit\Framework\TestCase;
 
 class SyntaxModeTest extends TestCase {
 	protected function setUp(): void {

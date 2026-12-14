@@ -6,17 +6,14 @@
 		 timeoutForMediumTests="900"
 		 timeoutForLargeTests="900"
 		>
-	<testsuite name='unit-tests'>
-		<directory suffix='test.php'>.</directory>
+	<testsuite name='Text Editor Tests'>
+		<directory suffix='Test.php'>.</directory>
 	</testsuite>
 	<!-- filters for code coverage -->
 	<filter>
 		<whitelist>
-			<directory suffix=".php">../../nc_texteditor</directory>
-			<exclude>
-				<directory suffix=".php">../../nc_texteditor/l10n</directory>
-				<directory suffix=".php">../../nc_texteditor/tests</directory>
-			</exclude>
+			<directory suffix=".php">../appinfo</directory>
+			<directory suffix=".php">../lib</directory>
 		</whitelist>
 	</filter>
 	<logging>

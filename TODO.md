@@ -8,6 +8,7 @@
 - webpack file size warning
 - do we need webpack at all?
 - update viewer to @nextcloud/viewer for Nextcloud 36
+- create an installation build target
 
 ## Editor features
 
