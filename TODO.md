@@ -4,8 +4,7 @@
 
 - update vulnerable dependencies as per npm audit
 - npm deprecation warnings (mostly caused by vue@8.42.0)
-- webpack file size warning
-- do we need webpack at all?
+- switch from webpack to vite build (following @nextcloud/viewer)
 - update viewer to @nextcloud/viewer for Nextcloud 36
 - create an installation build target
 
