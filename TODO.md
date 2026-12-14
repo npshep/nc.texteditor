@@ -2,8 +2,7 @@
 
 ## Build
 
-- update vulnerable dependencies as per nps audit
-- sass deprecation warnings
+- update vulnerable dependencies as per npm audit
 - npm deprecation warnings (mostly caused by vue@8.42.0)
 - webpack file size warning
 - do we need webpack at all?
