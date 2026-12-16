@@ -6,7 +6,6 @@
 - npm deprecation warnings (mostly caused by vue@8.42.0)
 - update viewer to @nextcloud/viewer for Nextcloud 36
 - create an installation build target
-- fix lint and stylelint targets
 
 ## Editor features
 
