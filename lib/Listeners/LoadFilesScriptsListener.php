@@ -30,6 +30,6 @@ use OCA\FilesTextEditor\AppInfo\Application;
 
 class LoadFilesScriptsListener implements IEventListener {
 	public function handle(Event $event): void {
-		Util::addScript(Application::APP_ID, Application::APP_ID . '-main');
+		Util::addScript(Application::APP_ID, Application::APP_ID . '-viewer');
 	}
 }

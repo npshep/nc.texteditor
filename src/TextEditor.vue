@@ -10,12 +10,13 @@
 
 <script>
 import axios from '@nextcloud/axios'
+import editor from 'vue2-ace-editor'
 
 export default {
 	name: 'TextEditor',
 
 	components: {
-		editor: require('vue2-ace-editor')
+		editor
 	},
 
 	props: {},
@@ -108,7 +109,3 @@ export default {
 	}
 }
 </script>
-
-<style scoped lang="scss">
-
-</style>
