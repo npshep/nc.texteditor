@@ -20,6 +20,11 @@ export default {
 
 	props: {},
 
+	emits: [
+		'update:loaded',
+		'update:loaded-empty',
+	],
+
 	data() {
 		// start with empty file
 		return {
@@ -38,13 +43,13 @@ export default {
 			if (!this.src) {
 				return ''
 			}
-			const response = await axios.get(this.src)
-			if (response.status === 200) {
+			try {
+				const response = await axios.get(this.src)
 				this.content = response.data
-				this.doneLoading()
+				this.doneLoad()
 				return response.data
-			} else {
-				this.doneLoadingError(response.statusText)
+			} catch (error) {
+				this.doneLoad(error)
 				return ''
 			}
 		},
@@ -55,21 +60,12 @@ export default {
 	},
 
 	methods: {
-		// file loaded successfully
-		doneLoading() {
-			const hasContent = 'content' in this && this.content !== null && this.content.length > 0
-			this.$emit(hasContent ? 'update:loaded' : 'update:loaded-empty', true)
-		},
-
-		// error loading file
-		doneLoadingError(message) {
-			this.$emit('state-change', {
-				status: 'load-error',
-				loaded: false,
-				empty: true,
-				readOnly: true,
-				error: message,
-			})
+		// file loaded; TODO: handle errors
+		doneLoad(error = null) {
+			if (error === null) {
+				const hasContent = 'content' in this && this.content !== null && this.content.length > 0
+				this.$emit(hasContent ? 'update:loaded' : 'update:loaded-empty', true)
+			}
 		},
 
 		doSave() {
