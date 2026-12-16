@@ -1,27 +1,26 @@
 <template>
-	<editor
+	<AceEditor
 		v-if="sourceContent"
 		v-model="content"
-		@init="editorInit"
 		width="100%"
 		height="100%"
-	/>
+		@init="editorInit" />
 </template>
 
 <script>
 import axios from '@nextcloud/axios'
-import editor from 'vue2-ace-editor'
+import AceEditor from 'vue2-ace-editor'
 
 export default {
 	name: 'TextEditor',
 
 	components: {
-		editor
+		AceEditor,
 	},
 
 	props: {},
 
-	data () {
+	data() {
 		// start with empty file
 		return {
 			content: '',
@@ -29,24 +28,24 @@ export default {
 	},
 
 	computed: {
-		src () {
+		src() {
 			return this.source ?? this.davPath
 		},
 	},
 
 	asyncComputed: {
-		async sourceContent () {
+		async sourceContent() {
 			if (!this.src) {
 				return ''
 			}
-			const response = await axios.get(this.src);
-			if (response.status == 200) {
-				this.content = response.data;
-				this.doneLoading();
-				return response.data;
+			const response = await axios.get(this.src)
+			if (response.status === 200) {
+				this.content = response.data
+				this.doneLoading()
+				return response.data
 			} else {
-				this.doneLoadingError(response.statusText);
-				return '';
+				this.doneLoadingError(response.statusText)
+				return ''
 			}
 		},
 	},
@@ -54,58 +53,52 @@ export default {
 	watch: {
 
 	},
+
 	methods: {
 		// file loaded successfully
 		doneLoading() {
-			const hasContent = 'content' in this && this.content !== null && this.content.length > 0;
-			this.$emit('state-change', {
-				status: hasContent ? 'loaded' : 'loaded-empty',
-				loaded: true,
-				empty: !hasContent,
-				readOnly: true,
-				error: null,
-			});
-			this.$emit('update:loaded', true)
+			const hasContent = 'content' in this && this.content !== null && this.content.length > 0
+			this.$emit(hasContent ? 'update:loaded' : 'update:loaded-empty', true)
 		},
 
 		// error loading file
-		doneLoadingError(error) {
+		doneLoadingError(message) {
 			this.$emit('state-change', {
 				status: 'load-error',
 				loaded: false,
 				empty: true,
 				readOnly: true,
-				error: error,
-			});
+				error: message,
+			})
 		},
 
-		doSave () {
-			return axios.put(this.src, this.editor.getValue());
+		doSave() {
+			return axios.put(this.src, this.editor.getValue())
 		},
 
-		editorInit: function (editor) {
+		editorInit: function(editor) {
 			// save a reference to the editor for later
-			this.editor = editor;
+			this.editor = editor
 
 			// configure theme and editor behaviour
-			editor.setTheme("ace/theme/monokai");
+			editor.setTheme('ace/theme/monokai')
 			editor.setOptions({
 				fontSize: 14,
 				highlightActiveLine: true,
 				showGutter: true,
 				showLineNumbers: true,
 				showPrintMargin: false,
-				tabSize: 2
-			});
+				tabSize: 2,
+			})
 
 			// add "save" command
 			editor.commands.addCommand({
 				name: 'Save',
-				bindKey: {win: 'Ctrl-s',  mac: 'Command-s'},
+				bindKey: { win: 'Ctrl-s', mac: 'Command-s' },
 				exec: this.doSave,
-				readOnly: false
-			});
+				readOnly: false,
+			})
 		},
-	}
+	},
 }
 </script>

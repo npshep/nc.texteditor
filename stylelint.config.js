@@ -4,7 +4,10 @@
  */
 import stylelintConfig from '@nextcloud/stylelint-config'
 
-// remove dependency on scss packages, which are not used in this project
-stylelintConfig.extends = [];
-
-export default stylelintConfig;
+export default {
+    extends: [], // remove unused dependency on scss packages
+    ignoreFiles: stylelintConfig.ignoreFiles,
+    plugins: stylelintConfig.plugins,
+    rules: stylelintConfig.rules,
+    overrides: stylelintConfig.overrides
+}
