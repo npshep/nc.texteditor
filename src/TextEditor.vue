@@ -21,6 +21,7 @@ export default {
 	props: {},
 
 	emits: [
+		'update:errored',
 		'update:loaded',
 		'update:loaded-empty',
 	],
@@ -65,6 +66,8 @@ export default {
 			if (error === null) {
 				const hasContent = 'content' in this && this.content !== null && this.content.length > 0
 				this.$emit(hasContent ? 'update:loaded' : 'update:loaded-empty', true)
+			} else {
+				this.$emit('update:errored', error.message)
 			}
 		},
 

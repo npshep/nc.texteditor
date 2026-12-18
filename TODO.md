@@ -4,7 +4,7 @@
 
 - update vulnerable dependencies as per npm audit
 - npm deprecation warnings (mostly caused by vue@8.42.0)
-- update viewer to @nextcloud/viewer for Nextcloud 36
+- update viewer to @nextcloud/viewer for Nextcloud 36 (see https://nextcloud-libraries.github.io/nextcloud-viewer/)
 - create an installation build target
 
 ## Editor features

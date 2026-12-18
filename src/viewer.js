@@ -2,7 +2,7 @@ import { registerHandler } from '@nextcloud/viewer'
 import TextEditor from './TextEditor.vue'
 
 registerHandler({
-	id: 'texteditor',
+	id: 'nc_texteditor',
 
 	// the list of mimes your component is able to display
 	mimes: [
