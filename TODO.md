@@ -11,7 +11,6 @@
 
 - "save" button
 - check save before close
-- set editor mode according to MIME type
 
 ## App features
 
@@ -29,3 +28,4 @@
 - empty files can't be loaded
 - check that read-only files are not editable and a visual signal is given by the editor
 - behaviour of shared files has not been tested
+- loading the theme and mode doesn't work
